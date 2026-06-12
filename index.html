@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 GeoMaster - География курсы | Жоғары сынып</title>
+    <style>
+        :root {
+            --bg: #f0f7f4;
+            --card: #ffffff;
+            --text: #1a3c34;
+            --text2: #4a6b5f;
+            --border: #d4e5dc;
+            --primary: #2d8a4e;
+            --primary-light: #4caf6e;
+            --accent: #e8943a;
+            --gold: #f0b90b;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+            --radius: 18px;
+            --transition: 0.3s ease;
+            --sidebar-bg: #1a3c34;
+            --sidebar-text: #c8e6d4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            transition: background var(--transition);
+        }
+
+        /* ====== САЙДБАР ====== */
+        .sidebar {
+            width: 270px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            height: 100vh;
+            position: fixed;
+            top: 0; left: 0;
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+        .sidebar-header .logo {
+            font-size: 3.2em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .sidebar-header h2 {
+            font-size: 1.4em;
+            color: #fff;
+        }
+        .sidebar-header .stats-mini {
+            font-size: 0.8em;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+        .sidebar-nav { list-style: none; }
+        .sidebar-nav li { margin-bottom: 3px; }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+        .sidebar-nav a:hover { background: rgba(255,255,255,0.1); }
+        .sidebar-nav a.active { background: var(--primary); color: #fff; }
+        .sidebar-nav .nav-badge {
+            margin-left: auto;
+            background: var(--accent);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+        .sidebar-nav .section-title {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #7ba88e;
+            padding: 20px 14px 6px;
+            font-weight: bold;
+        }
+
+        .online-counter {
+            margin-top: 20px;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.85em;
+        }
+        .online-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: #4caf6e;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+            margin-right: 5px;
+        }
+        @keyframes blink { 50% { opacity: 0.4; } }
+
+        .mobile-btn {
+            display: none;
+            position: fixed;
+            top: 12px; left: 12px;
+            z-index: 200;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 1.4em;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 99;
+        }
+        .overlay.active { display: block; }
+
+        /* ====== НЕГІЗГІ КОНТЕНТ ====== */
+        .main-content {
+            margin-left: 270px;
+            flex: 1;
+            padding: 25px 30px;
+            min-height: 100vh;
+            width: calc(100% - 270px);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .top-bar h1 {
+            font-size: 1.8em;
+            color: var(--primary);
+        }
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            padding: 10px 18px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .user-badge:hover { box-shadow: var(--shadow-lg); }
+        .user-avatar {
+            width: 40px; height: 40px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: #fff;
+            font-weight: bold;
+        }
+        .user-info .user-name { font-weight: bold; font-size: 0.95em; }
+        .user-info .user-level { font-size: 0.78em; color: var(--text2); }
+
+        /* ====== СТАТИСТИКА КАРТОЧКАЛАРЫ ====== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .stat-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        .stat-card .stat-icon { font-size: 2.5em; margin-bottom: 8px; }
+        .stat-card .stat-value { font-size: 2em; font-weight: bold; color: var(--primary); }
+        .stat-card .stat-label { font-size: 0.85em; color: var(--text2); margin-top: 4px; }
+
+        /* ====== КУРС МОДУЛЬДЕРІ ====== */
+        .section-title {
+            font-size: 1.5em;
+            margin: 30px 0 18px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--primary-light);
+            display: inline-block;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .module-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .module-card.locked {
+            border-left-color: #ccc;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .module-card .module-number {
+            position: absolute;
+            top: 10px; right: 15px;
+            font-size: 3em;
+            font-weight: bold;
+            color: rgba(45,138,78,0.08);
+        }
+        .module-card h3 { font-size: 1.2em; margin-bottom: 8px; color: var(--primary); }
+        .module-card p { font-size: 0.9em; color: var(--text2); margin-bottom: 12px; }
+        .module-card .progress-bar-outer {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .module-card .progress-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+        .module-card .module-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8em;
+            color: var(--text2);
+        }
+        .module-card .module-meta span { display: flex; align-items: center; gap: 3px; }
+
+        /* ====== ТАРИХ (ИСТОРИЯ) ====== */
+        .history-list {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 15px 20px;
+            box-shadow: var(--shadow);
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+        }
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .history-item:last-child { border-bottom: none; }
+        .history-item .h-icon {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+        .h-icon.success { background: #d4edda; color: var(--success); }
+        .h-icon.test { background: #fff3cd; color: var(--accent); }
+        .h-icon.start { background: #cce5ff; color: #3b7ddd; }
+        .history-item .h-details { flex: 1; }
+        .history-item .h-details .h-title { font-weight: 600; font-size: 0.9em; }
+        .history-item .h-details .h-time { font-size: 0.75em; color: var(--text2); }
+        .history-item .h-points { font-weight: bold; color: var(--primary); }
+
+        /* ====== ТЕСТ АЙМАҒЫ ====== */
+        .quiz-container {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 25px;
+            display: none;
+        }
+        .quiz-container.active { display: block; }
+        .quiz-question {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .quiz-option {
+            padding: 15px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.05em;
+            text-align: center;
+            background: var(--bg);
+        }
+        .quiz-option:hover { border-color: var(--primary); background: #e8f5e9; }
+        .quiz-option.selected { border-color: var(--primary); background: #c8e6c9; font-weight: bold; }
+        .quiz-option.correct { border-color: var(--success); background: #d4edda; }
+        .quiz-option.wrong { border-color: var(--danger); background: #f8d7da; }
+        .quiz-submit {
+            display: block;
+            margin: 20px auto 0;
+            padding: 14px 40px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .quiz-submit:hover { background: #1f6d3a; transform: scale(1.03); }
+        .quiz-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+        .quiz-result {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 15px;
+            min-height: 30px;
+        }
+
+        /* ====== АЧИВКАЛАР ====== */
+        .achievements-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .achievement-badge {
+            width: 55px; height: 55px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            transition: var(--transition);
+            position: relative;
+        }
+        .achievement-badge.earned {
+            background: linear-gradient(135deg, var(--gold), #ffd700);
+            box-shadow: 0 4px 15px rgba(240,185,11,0.4);
+        }
+        .achievement-badge.locked { filter: grayscale(1); opacity: 0.5; }
+        .achievement-badge .tooltip {
+            display: none;
+            position: absolute;
+            bottom: 65px;
+            background: #333;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.7em;
+            white-space: nowrap;
+        }
+        .achievement-badge:hover .tooltip { display: block; }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; width: 100%; padding: 18px; }
+            .mobile-btn { display: block; }
+            .modules-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="mobile-btn" onclick="toggleSidebar()">☰</button>
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- ============ САЙДБАР ============ -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo">🌍</span>
+            <h2>GeoMaster</h2>
+            <p class="stats-mini">География курсы</p>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="#" class="active" onclick="showPage('dashboard')">📊 Басты панель</a></li>
+            <li class="section-title">📚 Курс модульдері</li>
+            <li><a href="#" onclick="showPage('module1')">🌏 Модуль 1: Әлем картасы <span class="nav-badge" id="mod1badge">0%</span></a></li>
+            <li><a href="#" onclick="showPage('module2')">🏔️ Модуль 2: Жер бедері <span class="nav-badge" id="mod2badge">0%</span></a></li>
+            <li><a href="#" onclick="showPage('module3')">🌊 Модуль 3: Гидросфера <span class="nav-badge" id="mod3badge">0%</span></a></li>
+            <li><a href="#" onclick="showPage('module4')">🌤️ Модуль 4: Климат <span class="nav-badge" id="mod4badge">0%</span></a></li>
+            <li><a href="#" onclick="showPage('module5')">🗺️ Модуль 5: Қазақстан <span class="nav-badge" id="mod5badge">0%</span></a></li>
+            <li class="section-title">📜 Басқа</li>
+            <li><a href="#" onclick="showPage('history')">📋 Тапсырмалар тарихы</a></li>
+            <li><a href="#" onclick="showPage('achievements')">🏅 Жетістіктер</a></li>
+            <li><a href="#" onclick="showPage('leaderboard')">🏆 Көшбасшылар</a></li>
+        </ul>
+        <div class="online-counter">
+            <span class="online-dot"></span> Қазір онлайн: <strong id="onlineCount">0</strong><br>
+            <small>Барлық қолданушылар: <strong id="totalUsers">0</strong></small>
+        </div>
+    </nav>
+
+    <!-- ============ НЕГІЗГІ КОНТЕНТ ============ -->
+    <main class="main-content" id="mainContent">
+        <!-- ПРОФИЛЬ БАРЫ -->
+        <div class="top-bar">
+            <h1 id="pageTitle">📊 Басты панель</h1>
+            <div class="user-badge" onclick="showProfile()">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <div class="user-name" id="userNameDisplay">Оқушы</div>
+                    <div class="user-level" id="userLevelDisplay">Деңгей 1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТАТИСТИКА -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="totalPoints">0</div>
+                <div class="stat-label">Жалпы балл</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-value" id="lessonsDone">0</div>
+                <div class="stat-label">Аяқталған сабақтар</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-value" id="totalProgress">0%</div>
+                <div class="stat-label">Жалпы прогресс</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏅</div>
+                <div class="stat-value" id="achievementsCount">0</div>
+                <div class="stat-label">Жетістіктер</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value" id="totalUsersDisplay">0</div>
+                <div class="stat-label">Қолданушылар</div>
+            </div>
+        </div>
+
+        <!-- ДАШБОРД -->
+        <div id="page-dashboard">
+            <h2 class="section-title">📚 Курс модульдері</h2>
+            <div class="modules-grid" id="modulesContainer"></div>
+
+            <h2 class="section-title">📜 Соңғы белсенділік</h2>
+            <div class="history-list" id="recentHistory"></div>
+        </div>
+
+        <!-- МОДУЛЬ БЕТТЕРІ -->
+        <div id="page-module1" style="display:none;"></div>
+        <div id="page-module2" style="display:none;"></div>
+        <div id="page-module3" style="display:none;"></div>
+        <div id="page-module4" style="display:none;"></div>
+        <div id="page-module5" style="display:none;"></div>
+
+        <!-- ТАРИХ БЕТІ -->
+        <div id="page-history" style="display:none;">
+            <h2 class="section-title">📋 Барлық тапсырмалар тарихы</h2>
+            <div class="history-list" id="fullHistory"></div>
+        </div>
+
+        <!-- ЖЕТІСТІКТЕР БЕТІ -->
+        <div id="page-achievements" style="display:none;">
+            <h2 class="section-title">🏅 Жетістіктер</h2>
+            <div class="achievements-row" id="achievementsDisplay"></div>
+        </div>
+
+        <!-- КӨШБАСШЫЛАР -->
+        <div id="page-leaderboard" style="display:none;">
+            <h2 class="section-title">🏆 Үздік оқушылар</h2>
+            <div id="leaderboardContent"></div>
+        </div>
+
+        <!-- ТЕСТ КОНТЕЙНЕРІ -->
+        <div class="quiz-container" id="quizContainer"></div>
+    </main>
+
+    <script>
+        // ============ НЕГІЗГІ ДЕРЕКТЕР ============
+        const STORAGE_KEY = 'geomaster_data_v2';
+        const USERS_KEY = 'geomaster_users_v2';
+
+        // Қолданушылар санын имитациялау
+        let totalUsersCount = parseInt(localStorage.getItem(USERS_KEY)) || Math.floor(Math.random() * 200) + 80;
+        if (!localStorage.getItem(USERS_KEY)) {
+            localStorage.setItem(USERS_KEY, totalUsersCount);
+        }
+        // Жаңа қолданушы болса, санды өсіру
+        if (!localStorage.getItem('geomaster_registered')) {
+            totalUsersCount++;
+            localStorage.setItem(USERS_KEY, totalUsersCount);
+            localStorage.setItem('geomaster_registered', 'true');
+        }
+        let onlineCount = Math.floor(Math.random() * 15) + 3;
+
+        // Әр 30 секунд сайын онлайн санын жаңарту
+        setInterval(() => {
+            onlineCount = Math.floor(Math.random() * 15) + 3;
+            document.getElementById('onlineCount').textContent = onlineCount;
+        }, 30000);
+
+        // Пайдаланушы деректері
+        let userData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            name: 'Оқушы',
+            points: 0,
+            level: 1,
+            lessonsCompleted: [],
+            history: [],
+            achievements: [],
+            quizScores: {}
+        };
+
+        // Модульдер құрылымы
+        const modules = [
+            {
+                id: 1, title: 'Әлем картасы', icon: '🌏',
+                desc: 'Материктер, мұхиттар, елдер және астаналар',
+                color: '#2d8a4e',
+                lessons: [
+                    { id: '1-1', title: 'Материктер мен мұхиттар', points: 20, type: 'info', content: 'Жер бетінде 6 материк бар: Еуразия, Африка, Солтүстік Америка, Оңтүстік Америка, Антарктида, Аустралия. Мұхиттар: Тынық, Атлант, Үнді, Солтүстік Мұзды, Оңтүстік.' },
+                    { id: '1-2', title: 'Ірі елдер және астаналар', points: 25, type: 'quiz', quiz: { question: 'Қытайдың астанасы қай қала?', options: ['Токио', 'Пекин', 'Сеул', 'Дели'], correct: 1 } },
+                    { id: '1-3', title: 'Карта投影циялары', points: 20, type: 'info', content: 'Меркатор проекциясы, Робинсон проекциясы, глобус — Жердің дәл бейнесі.' },
+                    { id: '1-4', title: 'Уақыт белдеулері', points: 25, type: 'quiz', quiz: { question: 'Қазақстанда неше уақыт белдеуі бар?', options: ['1', '2', '3', '4'], correct: 1 } },
+                    { id: '1-5', title: 'Модуль тесті', points: 50, type: 'test', testQuestions: [
+                        { q: 'Ең үлкен материк?', o: ['Африка', 'Еуразия', 'Америка', 'Аустралия'], c: 1 },
+                        { q: 'Ең терең мұхит?', o: ['Атлант', 'Үнді', 'Тынық', 'Солт.Мұзды'], c: 2 }
+                    ]}
+                ]
+            },
+            {
+                id: 2, title: 'Жер бедері', icon: '🏔️',
+                desc: 'Таулар, жазықтар, жанартаулар және жер сілкінісі',
+                color: '#c0392b',
+                lessons: [
+                    { id: '2-1', title: 'Таулар жүйесі', points: 20, type: 'info', content: 'Гималай — ең биік тау жүйесі. Эверест (Джомолунгма) — 8848 м. Анд таулары — ең ұзын тау тізбегі.' },
+                    { id: '2-2', title: 'Жанартаулар', points: 25, type: 'quiz', quiz: { question: 'Ең белсенді жанартаулар қай жерде орналасқан?', options: ['Тынық мұхит отты сақинасы', 'Атлант мұхиты', 'Үнді мұхиты', 'Солт.Мұзды мұхит'], correct: 0 } },
+                    { id: '2-3', title: 'Жер сілкінісі', points: 25, type: 'info', content: 'Сейсмикалық белдеулер. Рихтер шкаласы. Цунами — жер сілкінісінен кейінгі алып толқындар.' },
+                    { id: '2-4', title: 'Пайдалы қазбалар', points: 25, type: 'quiz', quiz: { question: 'Қазақстанда ең көп өндірілетін металл?', options: ['Алтын', 'Мыс', 'Темір', 'Уран'], correct: 3 } },
+                    { id: '2-5', title: 'Модуль тесті', points: 50, type: 'test', testQuestions: [
+                        { q: 'Ең биік тау шыңы?', o: ['К2', 'Эверест', 'Канченджанга', 'Лхоцзе'], c: 1 },
+                        { q: 'Рихтер шкаласы нені өлшейді?', o: ['Жел күшін', 'Жер сілкінісін', 'Температураны', 'Қысымды'], c: 1 }
+                    ]}
+                ]
+            },
+            {
+                id: 3, title: 'Гидросфера', icon: '🌊',
+                desc: 'Өзендер, көлдер, теңіздер және мұздықтар',
+                color: '#2980b9',
+                lessons: [
+                    { id: '3-1', title: 'Әлем өзендері', points: 20, type: 'info', content: 'Ніл — ең ұзын өзен (6650 км). Амазонка — ең мол сулы өзен. Ертіс — Қазақстандағы ең ұзын өзен.' },
+                    { id: '3-2', title: 'Ірі көлдер', points: 25, type: 'quiz', quiz: { question: 'Әлемдегі ең үлкен көл?', options: ['Байкал', 'Каспий теңізі', 'Жоғарғы көл', 'Виктория'], correct: 1 } },
+                    { id: '3-3', title: 'Мұздықтар', points: 20, type: 'info', content: 'Антарктидада әлемдік тұщы су қорының 70% шоғырланған. Гренландия — екінші ірі мұздық.' },
+                    { id: '3-4', title: 'Су айналымы', points: 25, type: 'quiz', quiz: { question: 'Су айналымының негізгі қозғаушы күші?', options: ['Жел', 'Күн энергиясы', 'Ай тартылысы', 'Жер айналуы'], correct: 1 } },
+                    { id: '3-5', title: 'Модуль тесті', points: 50, type: 'test', testQuestions: [
+                        { q: 'Ең терең көл?', o: ['Каспий', 'Байкал', 'Танганьика', 'Жоғарғы'], c: 1 },
+                        { q: 'Тұщы су қорының неше % мұздықтарда?', o: ['30%', '50%', '70%', '90%'], c: 2 }
+                    ]}
+                ]
+            },
+            {
+                id: 4, title: 'Климат', icon: '🌤️',
+                desc: 'Климаттық белдеулер, ауа райы, ғаламдық жылыну',
+                color: '#e67e22',
+                lessons: [
+                    { id: '4-1', title: 'Климаттық белдеулер', points: 20, type: 'info', content: 'Экваторлық, тропиктік, қоңыржай, полярлық белдеулер. Қазақстан — қоңыржай белдеуде.' },
+                    { id: '4-2', title: 'Ғаламдық жылыну', points: 25, type: 'quiz', quiz: { question: 'Ғаламдық жылынудың негізгі себебі?', options: ['Озон тесігі', 'Парниктік газдар', 'Жанартаулар', 'Күн белсенділігі'], correct: 1 } },
+                    { id: '4-3', title: 'Муссондар мен пассаттар', points: 25, type: 'info', content: 'Муссон — маусымдық жел. Пассат — тұрақты жел. Олар климатқа әсер етеді.' },
+                    { id: '4-4', title: 'Қазақстан климаты', points: 25, type: 'quiz', quiz: { question: 'Қазақстандағы ең суық аймақ?', options: ['Алматы', 'Астана', 'Өскемен', 'Атырау'], correct: 1 } },
+                    { id: '4-5', title: 'Модуль тесті', points: 50, type: 'test', testQuestions: [
+                        { q: 'Парниктік газдарға жатады?', o: ['O₂', 'CO₂', 'N₂', 'H₂'], c: 1 },
+                        { q: 'Экваторда қандай климат?', o: ['Суық', 'Ыстық және ылғалды', 'Құрғақ', 'Қоңыржай'], c: 1 }
+                    ]}
+                ]
+            },
+            {
+                id: 5, title: 'Қазақстан географиясы', icon: '🗺️',
+                desc: 'Қазақстанның табиғаты, экономикасы, халқы',
+                color: '#16a085',
+                lessons: [
+                    { id: '5-1', title: 'Қазақстан аумағы', points: 20, type: 'info', content: 'Қазақстан — әлемдегі 9-шы ірі мемлекет. Аумағы 2,7 млн км². 14 облыс, 3 республикалық маңызы бар қала.' },
+                    { id: '5-2', title: 'Табиғат зоналары', points: 25, type: 'quiz', quiz: { question: 'Қазақстан аумағының көп бөлігін не алып жатыр?', options: ['Орман', 'Шөл және шөлейт', 'Тау', 'Көл'], correct: 1 } },
+                    { id: '5-3', title: 'Пайдалы қазбалар', points: 25, type: 'info', content: 'Мұнай (Атырау, Маңғыстау), газ, көмір (Қарағанды), уран, мыс, темір, алтын.' },
+                    { id: '5-4', title: 'Халық географиясы', points: 25, type: 'quiz', quiz: { question: 'Қазақстан халқының саны шамамен?', options: ['10 млн', '20 млн', '30 млн', '40 млн'], correct: 1 } },
+                    { id: '5-5', title: 'Қорытынды тест', points: 100, type: 'test', testQuestions: [
+                        { q: 'Қазақстан аумағы?', o: ['1,7 млн', '2,7 млн', '3,7 млн', '4,7 млн'], c: 1 },
+                        { q: 'Ең ірі көл?', o: ['Балқаш', 'Алакөл', 'Каспий', 'Зайсан'], c: 2 },
+                        { q: 'Облыс саны?', o: ['12', '13', '14', '15'], c: 2 }
+                    ]}
+                ]
+            }
+        ];
+
+        // Ачивкалар
+        const achievementsList = [
+            { id: 'first_lesson', icon: '🎯', name: 'Алғашқы сабақ', desc: 'Бірінші сабақты аяқтау', condition: () => userData.lessonsCompleted.length >= 1 },
+            { id: 'ten_lessons', icon: '📚', name: 'Оқу құмар', desc: '10 сабақты аяқтау', condition: () => userData.lessonsCompleted.length >= 10 },
+            { id: 'perfect_test', icon: '💯', name: 'Мінсіз тест', desc: 'Тесттен 100% алу', condition: () => Object.values(userData.quizScores).some(s => s >= 100) },
+            { id: 'all_modules', icon: '🏆', name: 'География шебері', desc: 'Барлық модульді аяқтау', condition: () => modules.every(m => m.lessons.every(l => userData.lessonsCompleted.includes(l.id))) },
+            { id: 'points_500', icon: '⭐', name: '500 балл', desc: '500 балл жинау', condition: () => userData.points >= 500 },
+        ];
+
+        // ============ ФУНКЦИЯЛАР ============
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function showPage(page) {
+            // Барлық беттерді жасыру
+            document.querySelectorAll('[id^="page-"]').forEach(el => el.style.display = 'none');
+            document.getElementById('quizContainer').classList.remove('active');
+            document.getElementById('quizContainer').innerHTML = '';
+
+            const pageMap = {
+                'dashboard': '📊 Басты панель',
+                'module1': '🌏 Модуль 1: Әлем картасы',
+                'module2': '🏔️ Модуль 2: Жер бедері',
+                'module3': '🌊 Модуль 3: Гидросфера',
+                'module4': '🌤️ Модуль 4: Климат',
+                'module5': '🗺️ Модуль 5: Қазақстан',
+                'history': '📋 Тапсырмалар тарихы',
+                'achievements': '🏅 Жетістіктер',
+                'leaderboard': '🏆 Көшбасшылар'
+            };
+
+            document.getElementById('pageTitle').textContent = pageMap[page] || '📊 Басты панель';
+
+            if (page === 'dashboard') {
+                document.getElementById('page-dashboard').style.display = 'block';
+                renderDashboard();
+            } else if (page.startsWith('module')) {
+                const moduleNum = parseInt(page.replace('module', ''));
+                renderModulePage(moduleNum);
+            } else if (page === 'history') {
+                document.getElementById('page-history').style.display = 'block';
+                renderFullHistory();
+            } else if (page === 'achievements') {
+                document.getElementById('page-achievements').style.display = 'block';
+                renderAchievements();
+            } else if (page === 'leaderboard') {
+                document.getElementById('page-leaderboard').style.display = 'block';
+                renderLeaderboard();
+            }
+
+            // Белсенді сілтеме
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            const links = document.querySelectorAll('.sidebar-nav a');
+            links.forEach(a => {
+                if (a.getAttribute('onclick') && a.getAttribute('onclick').includes(`'${page}'`)) {
+                    a.classList.add('active');
+                }
+            });
+
+            if (window.innerWidth <= 900) toggleSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderDashboard() {
+            updateStats();
+            renderModules();
+            renderRecentHistory();
+        }
+
+        function updateStats() {
+            const totalLessons = modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            const done = userData.lessonsCompleted.length;
+            const progress = totalLessons > 0 ? Math.round((done / totalLessons) * 100) : 0;
+
+            document.getElementById('totalPoints').textContent = userData.points;
+            document.getElementById('lessonsDone').textContent = `${done} / ${totalLessons}`;
+            document.getElementById('totalProgress').textContent = progress + '%';
+            document.getElementById('achievementsCount').textContent = userData.achievements.length;
+            document.getElementById('totalUsersDisplay').textContent = totalUsersCount;
+            document.getElementById('onlineCount').textContent = onlineCount;
+            document.getElementById('totalUsers').textContent = totalUsersCount;
+            document.getElementById('userLevelDisplay').textContent = 'Деңгей ' + userData.level;
+
+            // Модуль бадждарын жаңарту
+            modules.forEach(m => {
+                const doneInModule = m.lessons.filter(l => userData.lessonsCompleted.includes(l.id)).length;
+                const pct = Math.round((doneInModule / m.lessons.length) * 100);
+                const badge = document.getElementById('mod' + m.id + 'badge');
+                if (badge) badge.textContent = pct + '%';
+            });
+        }
+
+        function renderModules() {
+            const container = document.getElementById('modulesContainer');
+            container.innerHTML = modules.map((m, index) => {
+                const doneInModule = m.lessons.filter(l => userData.lessonsCompleted.includes(l.id)).length;
+                const pct = Math.round((doneInModule / m.lessons.length) * 100);
+                const isLocked = index > 0 && modules[index-1].lessons.filter(l => userData.lessonsCompleted.includes(l.id)).length < modules[index-1].lessons.length * 0.5;
+                return `
+                <div class="module-card ${isLocked ? 'locked' : ''}" onclick="${isLocked ? '' : `showPage('module${m.id}')`}">
+                    <div class="module-number">${m.icon}</div>
+                    <h3>${m.title}</h3>
+                    <p>${m.desc}</p>
+                    <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:${pct}%"></div></div>
+                    <div class="module-meta">
+                        <span>📚 ${m.lessons.length} сабақ</span>
+                        <span>${isLocked ? '🔒 Құлыптаулы' : pct + '% аяқталды'}</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderModulePage(moduleNum) {
+            const module = modules[moduleNum - 1];
+            const pageDiv = document.getElementById('page-module' + moduleNum);
+            pageDiv.style.display = 'block';
+
+            const doneInModule = module.lessons.filter(l => userData.lessonsCompleted.includes(l.id)).length;
+            const pct = Math.round((doneInModule / module.lessons.length) * 100);
+
+            pageDiv.innerHTML = `
+                <div style="margin-bottom:20px;">
+                    <span style="font-size:3em;">${module.icon}</span>
+                    <h2 style="display:inline;margin-left:15px;">${module.title}</h2>
+                    <p style="color:var(--text2);">${module.desc}</p>
+                    <div class="progress-bar-outer" style="max-width:400px;margin-top:10px;">
+                        <div class="progress-bar-inner" style="width:${pct}%;background:${module.color};"></div>
+                    </div>
+                    <small>${doneInModule} / ${module.lessons.length} сабақ аяқталды</small>
+                </div>
+                <div class="modules-grid">
+                    ${module.lessons.map((l, i) => {
+                        const done = userData.lessonsCompleted.includes(l.id);
+                        return `
+                        <div class="module-card" style="border-left-color:${done ? '#27ae60' : module.color};" onclick="startLesson('${l.id}', ${moduleNum})">
+                            <h3>${done ? '✅ ' : ''}Сабақ ${i+1}: ${l.title}</h3>
+                            <p>${l.type === 'quiz' ? '🧪 Викторина' : l.type === 'test' ? '📝 Тест' : '📖 Теория'}</p>
+                            <div class="module-meta">
+                                <span>⭐ ${l.points} балл</span>
+                                <span>${done ? '✅ Аяқталды' : '📌 Орындалмады'}</span>
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function startLesson(lessonId, moduleNum) {
+            const module = modules[moduleNum - 1];
+            const lesson = module.lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            const quizContainer = document.getElementById('quizContainer');
+            quizContainer.classList.add('active');
+
+            if (lesson.type === 'info') {
+                quizContainer.innerHTML = `
+                    <h2 style="text-align:center;">📖 ${lesson.title}</h2>
+                    <div style="background:var(--bg);padding:25px;border-radius:14px;margin:20px 0;font-size:1.1em;line-height:1.7;">
+                        ${lesson.content}
+                    </div>
+                    <button class="quiz-submit" onclick="completeLesson('${lesson.id}', ${lesson.points})">✅ Оқыдым, аяқтау (+${lesson.points} балл)</button>
+                `;
+            } else if (lesson.type === 'quiz') {
+                const q = lesson.quiz;
+                quizContainer.innerHTML = `
+                    <div class="quiz-question">🧪 ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((o, i) => `<div class="quiz-option" onclick="selectQuizOption(this, ${i})">${o}</div>`).join('')}
+                    </div>
+                    <button class="quiz-submit" id="quizSubmitBtn" disabled onclick="submitQuiz('${lesson.id}', ${lesson.points}, ${q.correct})">Жауап беру</button>
+                    <div class="quiz-result" id="quizResult"></div>
+                `;
+                window._selectedQuizOption = null;
+            } else if (lesson.type === 'test') {
+                const questions = lesson.testQuestions;
+                quizContainer.innerHTML = `
+                    <h2 style="text-align:center;">📝 ${lesson.title}</h2>
+                    ${questions.map((q, qi) => `
+                        <div style="margin:20px 0;">
+                            <p style="font-weight:bold;">${qi+1}. ${q.q}</p>
+                            <div class="quiz-options" style="grid-template-columns:1fr 1fr;">
+                                ${q.o.map((o, oi) => `
+                                    <div class="quiz-option test-option" data-q="${qi}" data-o="${oi}" onclick="selectTestOption(this, ${qi}, ${oi})">${o}</div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    <button class="quiz-submit" onclick="submitTest('${lesson.id}', ${lesson.points}, ${JSON.stringify(questions.map(q=>q.c)).replace(/"/g, '&quot;')}')">Тестті тапсыру</button>
+                    <div class="quiz-result" id="testResult"></div>
+                `;
+                window._testAnswers = {};
+            }
+            window.scrollTo({ top: document.getElementById('quizContainer').offsetTop - 50, behavior: 'smooth' });
+        }
+
+        function selectQuizOption(el, index) {
+            document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            window._selectedQuizOption = index;
+            document.getElementById('quizSubmitBtn').disabled = false;
+        }
+
+        function selectTestOption(el, qIndex, oIndex) {
+            document.querySelectorAll(`.test-option[data-q="${qIndex}"]`).forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            window._testAnswers[qIndex] = oIndex;
+        }
+
+        function submitQuiz(lessonId, points, correctIndex) {
+            const resultDiv = document.getElementById('quizResult');
+            const options = document.querySelectorAll('.quiz-option');
+            const selected = window._selectedQuizOption;
+
+            if (selected === null || selected === undefined) return;
+
+            options.forEach((o, i) => {
+                if (i === correctIndex) o.classList.add('correct');
+                if (i === selected && i !== correctIndex) o.classList.add('wrong');
+                o.style.pointerEvents = 'none';
+            });
+            document.getElementById('quizSubmitBtn').disabled = true;
+
+            if (selected === correctIndex) {
+                resultDiv.innerHTML = '✅ Дұрыс! +' + points + ' балл';
+                resultDiv.style.color = '#27ae60';
+                completeLesson(lessonId, points);
+            } else {
+                resultDiv.innerHTML = '❌ Қате жауап. Қайталап көріңіз!';
+                resultDiv.style.color = '#e74c3c';
+                addHistory(lessonId, 'Қате жауап', 0);
+            }
+        }
+
+        function submitTest(lessonId, points, correctAnswersStr) {
+            const correctAnswers = JSON.parse(correctAnswersStr.replace(/&quot;/g, '"'));
+            const totalQ = correctAnswers.length;
+            let correctCount = 0;
+
+            correctAnswers.forEach((correct, qi) => {
+                const options = document.querySelectorAll(`.test-option[data-q="${qi}"]`);
+                const userAnswer = window._testAnswers[qi];
+                options.forEach((o, oi) => {
+                    if (oi === correct) o.classList.add('correct');
+                    if (oi === userAnswer && oi !== correct) o.classList.add('wrong');
+                    o.style.pointerEvents = 'none';
+                });
+                if (userAnswer === correct) correctCount++;
+            });
+
+            const score = Math.round((correctCount / totalQ) * points);
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.innerHTML = `📊 ${correctCount}/${totalQ} дұрыс | +${score} балл`;
+            resultDiv.style.color = score >= points * 0.6 ? '#27ae60' : '#e74c3c';
+
+            if (score > 0) {
+                completeLesson(lessonId, score);
+            } else {
+                addHistory(lessonId, 'Тест сәтсіз', 0);
+            }
+        }
+
+        function completeLesson(lessonId, points) {
+            if (!userData.lessonsCompleted.includes(lessonId)) {
+                userData.lessonsCompleted.push(lessonId);
+                userData.points += points;
+                userData.quizScores[lessonId] = points;
+                addHistory(lessonId, 'Сабақ аяқталды', points);
+            }
+            // Деңгейді жаңарту
+            userData.level = Math.floor(userData.points / 100) + 1;
+
+            // Ачивкаларды тексеру
+            checkAchievements();
+
+            saveData();
+            updateStats();
+            renderDashboard();
+
+            document.getElementById('quizContainer').classList.remove('active');
+            document.getElementById('quizContainer').innerHTML = '';
+            alert(`🎉 ${points} балл қосылды! Қазіргі балл: ${userData.points}`);
+        }
+
+        function addHistory(lessonId, action, points) {
+            const now = new Date();
+            const timeStr = now.toLocaleString('kk-KZ');
+            userData.history.unshift({
+                id: lessonId,
+                action: action,
+                points: points,
+                time: timeStr,
+                timestamp: now.getTime()
+            });
+            // Максимум 100 жазба
+            if (userData.history.length > 100) userData.history = userData.history.slice(0, 100);
+            saveData();
+        }
+
+        function checkAchievements() {
+            achievementsList.forEach(a => {
+                if (!userData.achievements.includes(a.id) && a.condition()) {
+                    userData.achievements.push(a.id);
+                    alert('🏅 Жаңа жетістік: ' + a.name + '!');
+                }
+            });
+        }
+
+        function renderRecentHistory() {
+            const container = document.getElementById('recentHistory');
+            const recent = userData.history.slice(0, 8);
+            container.innerHTML = recent.length === 0 ? '<p style="text-align:center;color:var(--text2);">Әзірге тарих бос</p>' :
+                recent.map(h => `
+                <div class="history-item">
+                    <div class="h-icon ${h.points > 0 ? 'success' : 'test'}">${h.points > 0 ? '✅' : '📝'}</div>
+                    <div class="h-details">
+                        <div class="h-title">${h.action}</div>
+                        <div class="h-time">${h.time}</div>
+                    </div>
+                    <div class="h-points">${h.points > 0 ? '+' + h.points : '0'} балл</div>
+                </div>
+            `).join('');
+        }
+
+        function renderFullHistory() {
+            const container = document.getElementById('fullHistory');
+            container.innerHTML = userData.history.length === 0 ? '<p style="text-align:center;color:var(--text2);">Әзірге тарих бос</p>' :
+                userData.history.map(h => `
+                <div class="history-item">
+                    <div class="h-icon ${h.points > 0 ? 'success' : 'test'}">${h.points > 0 ? '✅' : '📝'}</div>
+                    <div class="h-details">
+                        <div class="h-title">${h.action}</div>
+                        <div class="h-time">${h.time}</div>
+                    </div>
+                    <div class="h-points">${h.points > 0 ? '+' + h.points : '0'} балл</div>
+                </div>
+            `).join('');
+        }
+
+        function renderAchievements() {
+            const container = document.getElementById('achievementsDisplay');
+            container.innerHTML = achievementsList.map(a => {
+                const earned = userData.achievements.includes(a.id);
+                return `
+                <div class="achievement-badge ${earned ? 'earned' : 'locked'}" title="${a.name}: ${a.desc}">
+                    ${a.icon}
+                    <span class="tooltip">${a.name}: ${a.desc}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboardContent');
+            // Демо-көшбасшылар + қолданушы
+            const demoUsers = [
+                { name: 'Айжан М.', points: 850, level: 9 },
+                { name: 'Бекзат С.', points: 720, level: 8 },
+                { name: 'Диана К.', points: 690, level: 7 },
+                { name: 'Ерасыл Т.', points: 550, level: 6 },
+                { name: userData.name, points: userData.points, level: userData.level, isCurrent: true },
+                { name: 'Фариза Н.', points: 480, level: 5 },
+                { name: 'Ғалым Ж.', points: 410, level: 5 },
+            ];
+            demoUsers.sort((a, b) => b.points - a.points);
+
+            container.innerHTML = `
+                <div style="background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);">
+                    ${demoUsers.map((u, i) => `
+                        <div style="display:flex;align-items:center;gap:15px;padding:12px;border-bottom:1px solid var(--border);
+                            ${u.isCurrent ? 'background:#e8f5e9;border-radius:10px;font-weight:bold;' : ''}">
+                            <span style="font-size:1.5em;width:40px;text-align:center;">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#'+(i+1)}</span>
+                            <span style="flex:1;">${u.name} ${u.isCurrent ? '(Сіз)' : ''}</span>
+                            <span>⭐ ${u.points} балл</span>
+                            <span style="color:var(--text2);">Денгей ${u.level}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function showProfile() {
+            const name = prompt('Атыңызды енгізіңіз:', userData.name);
+            if (name && name.trim()) {
+                userData.name = name.trim();
+                document.getElementById('userNameDisplay').textContent = userData.name;
+                saveData();
+            }
+        }
+
+        // ============ БАСТАУ ============
+        function init() {
+            document.getElementById('userNameDisplay').textContent = userData.name;
+            document.getElementById('onlineCount').textContent = onlineCount;
+            document.getElementById('totalUsers').textContent = totalUsersCount;
+            document.getElementById('totalUsersDisplay').textContent = totalUsersCount;
+            checkAchievements();
+            updateStats();
+            renderDashboard();
+            showPage('dashboard');
+        }
+
+        init();
+    </script>
+</body>
+</html>
